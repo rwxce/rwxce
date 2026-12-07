@@ -404,12 +404,36 @@ html:not(.js) .sheet { display: flex; flex-direction: column; position: static; 
   .zs0, .zs1, .zs2, .zs3 { transform: scaleX(1); }
 }
 
+/* make-games-ai: the same scene split down a slanted seam, grey boxes on the left and the art pass on the right;
+   four loose bricks keep flying off the wall. Safari: no transform on the rounded painted stage itself. */
+.plate-mg { align-items: center; background: #ff5a1f; color: #1e0f08; }
+.plate-mg .plate-num { background: #1e0f08; color: #fff6ec; }
+.plate-mg .plate-kind { color: #4a1d08; }
+.plate-mg .plate-desc { color: #2b1206; }
+.plate-mg .tags li { border-color: rgba(30, 15, 8, .45); }
+.plate-mg .cta { background: #1e0f08; color: #fff6ec; }
+.plate-mg .src { color: #1e0f08; }
+.mg-art { min-width: 0; }
+.mg-stage { position: relative; border-radius: 24px; overflow: hidden; background: #1b1033; box-shadow: 0 24px 60px -28px rgba(30, 15, 8, .7); }
+.mg-stage svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.mg-label { position: absolute; top: 14px; padding: 5px 10px; border-radius: 999px; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+.mg-label-l { left: 14px; background: #fff6ec; color: #3a3a3a; }
+.mg-label-r { right: 14px; background: #ff5a1f; color: #1e0f08; }
+.mg-fly { transform-box: fill-box; transform-origin: center; animation: mg-fly 3.6s cubic-bezier(.2, .7, .3, 1) infinite; }
+.mg-fly1 { animation-delay: -.9s; }
+.mg-fly2 { animation-delay: -1.8s; }
+.mg-fly3 { animation-delay: -2.7s; }
+@keyframes mg-fly { 0% { translate: 0 0; rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 70% { opacity: 1; } 100% { translate: -14px -60px; rotate: -90deg; opacity: 0; } }
+
 /* Two-column cards: every card in the sheet is as tall as Zliding's (the others match its square art and padding),
    so previous / next never makes the sheet jump. From 1280px the text columns fit inside the square art height;
    below that cards keep their natural height. */
 @media (min-width: 1280px) {
-  .plate-mem, .plate-ms { align-items: center; padding: clamp(28px, 4.4vw, 64px); }
-  .mem-art, .ms-art { width: 100%; max-width: 600px; aspect-ratio: 1; justify-self: center; }
+  .plate-mem, .plate-ms, .plate-mg { align-items: center; padding: clamp(28px, 4.4vw, 64px); }
+  .mem-art, .ms-art, .mg-art { width: 100%; max-width: 600px; aspect-ratio: 1; justify-self: center; }
+  .mg-art { display: flex; }
+  .mg-stage { flex: 1; }
+  .mg-stage svg { height: 100%; }
   .mem-art { min-height: 0; }
   .ms-art { display: flex; }
   .ms-stage { flex: 1; }
