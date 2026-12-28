@@ -2,9 +2,9 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>rwxce · projectes paral·lels</title>
-<meta name="description" content="Eines petites, fetes en paral·lel. Un prestatge per a tot el que rwxce fa fora de la feina.">
+<meta name="description" content="Eines petites, fetes en paral·lel. Tot el que rwxce fa fora de la feina: Zliding, Mascot Studio, Agentic Repo Kit, Memory Archive i Graybox Factory.">
 <link rel="canonical" href="https://rwxce.github.io/rwxce/ca/">
 <link rel="alternate" hreflang="en" href="https://rwxce.github.io/rwxce/">
 <link rel="alternate" hreflang="es" href="https://rwxce.github.io/rwxce/es/">
@@ -14,283 +14,207 @@
 <meta property="og:site_name" content="rwxce">
 <meta property="og:url" content="https://rwxce.github.io/rwxce/ca/">
 <meta property="og:title" content="rwxce · projectes paral·lels">
-<meta property="og:description" content="Eines petites, fetes en paral·lel. Un prestatge per a tot el que rwxce fa fora de la feina.">
-<meta property="og:image" content="https://rwxce.github.io/rwxce/og/ca.png">
+<meta property="og:description" content="Eines petites, fetes en paral·lel. Tot el que rwxce fa fora de la feina: Zliding, Mascot Studio, Agentic Repo Kit, Memory Archive i Graybox Factory.">
+<meta property="og:image" content="https://rwxce.github.io/rwxce/og/ca.png?v=2">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="-rwxr-xr-x projectes paral·lels, rwxce">
+<meta property="og:image:alt" content="Les lletres rwxce amb una doble hèlix d'ADN que hi passa per davant i per darrere. Eines petites, fetes en paral·lel.">
 <meta property="og:locale" content="ca_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rwxce · projectes paral·lels">
-<meta name="twitter:description" content="Eines petites, fetes en paral·lel. Un prestatge per a tot el que rwxce fa fora de la feina.">
-<meta name="twitter:image" content="https://rwxce.github.io/rwxce/og/ca.png">
-<meta name="theme-color" content="#f6f4ff">
+<meta name="twitter:description" content="Eines petites, fetes en paral·lel. Tot el que rwxce fa fora de la feina: Zliding, Mascot Studio, Agentic Repo Kit, Memory Archive i Graybox Factory.">
+<meta name="twitter:image" content="https://rwxce.github.io/rwxce/og/ca.png?v=2">
+<meta name="twitter:image:alt" content="Les lletres rwxce amb una doble hèlix d'ADN que hi passa per davant i per darrere. Eines petites, fetes en paral·lel.">
+<meta name="theme-color" content="#FF6A3D">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preload" href="../assets/fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/vendor/lenis.css">
+<link rel="preload" href="../assets/fonts/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(function (c) {
+  if (!('noModule' in HTMLScriptElement.prototype)) return
+  c.add('js')
+  // If the scene cannot start, go back to the plain document.
+  addEventListener('error', function () { if (!document.querySelector('[data-ready]')) c.remove('js') }, true)
+})(document.documentElement.classList)
+</script>
+<script type="module" src="../assets/shelf.js"></script>
 </head>
 <body>
-<div class="page">
-<div class="haze" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="wrap">
-
-<header class="site-header">
-<div class="brand">
-<span class="brand-dot" aria-hidden="true"></span>
-<span class="brand-name">rwxce</span>
-<span class="brand-perm" aria-hidden="true">-rwxr-xr-x</span>
-</div>
-<nav class="site-nav" aria-label="Principal">
-<a class="navlink" href="#projects">Projectes</a>
-<a class="navlink pill" href="https://github.com/rwxce">GitHub</a>
-<div class="lang" role="group" aria-label="Idioma"><a href="../" hreflang="en" lang="en" data-lang>EN</a><span class="sep" aria-hidden="true">·</span><a href="../es/" hreflang="es" lang="es" data-lang>ES</a><span class="sep" aria-hidden="true">·</span><a href="./" hreflang="ca" lang="ca" data-lang aria-current="page">CA</a></div>
-</nav>
+<div class="stage">
+<canvas class="scene" data-gl aria-hidden="true"></canvas>
+<canvas class="scene" data-flat aria-hidden="true" hidden></canvas>
+<header class="bar" data-late>
+<a class="home" data-home href="./" aria-label="Von, inici"><img src="../favicon.svg" alt="" width="30" height="30">Von</a>
+<nav aria-label="Principal"><a href="https://github.com/rwxce">GitHub</a><a href="../" hreflang="en" lang="en" data-lang>EN</a><a href="../es/" hreflang="es" lang="es" data-lang>ES</a><span aria-current="page" lang="ca">CA</span></nav>
 </header>
 
 <main>
-<section class="hero">
-<p class="eyebrow">Índex / projectes paral·lels</p>
-<h1><span>Eines petites,</span><span>fetes en</span> <span class="tilt"><span class="chip-accent">paral·lel.</span></span></h1>
-<div class="hero-foot">
-<p class="intro">Un prestatge per a tot el que faig fora de la feina. Cada projecte té la seva placa, el seu color i el seu número. El prestatge creix a mesura que publico.</p>
-<div class="counter">
-<div class="counter-badge" aria-hidden="true">
-<svg class="counter-ring" viewBox="0 0 112 112"><circle cx="56" cy="56" r="53" fill="none" stroke="#0E0F13" stroke-width="2" stroke-dasharray="3 9"/></svg>
-<div class="counter-num">05</div>
-</div>
-<p class="counter-text" style="margin:0"><strong><span class="sr-only">05 </span>plaques al prestatge</strong><span>006 en construcció<span class="blink" aria-hidden="true">_</span></span></p>
-</div>
-</div>
-</section>
-
-<section class="shelf" id="projects" aria-labelledby="shelf-title">
-<div class="shelf-head">
-<h2 id="shelf-title">El prestatge</h2>
-<label class="search">
-<span class="sr-only">Cerca projectes</span>
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0F13" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-<input id="q" type="search" placeholder="Cerca projectes" autocomplete="off" spellcheck="false" aria-controls="projects">
-</label>
+<picture class="still"><source media="(max-width: 760px)" srcset="../assets/cover-tall.webp" width="780" height="876"><img src="../assets/cover-wide.webp" alt="" width="1440" height="600" loading="lazy"></picture>
+<div class="txt cover" data-t="0" data-late>
+<h1>Eines petites,<br>fetes en paral·lel.</h1>
+<p>Tot el que faig fora de la feina. Cada projecte surt d'aquest ADN: fes scroll.</p>
 </div>
 
-<div class="apps" id="apps">
-<button class="tile" type="button" data-open="zliding" data-keywords="001 zliding startup saas app tiktok photo posts slideshows content autopilot reels shorts publicacions fotos contingut pilot automatic calendari producte La meva startup La meva startup" aria-label="Obre Zliding" aria-haspopup="dialog">
-<span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 360 360" width="100%" height="100%"><rect width="360" height="360" fill="#1622ee"/><g transform="translate(180 180) scale(1.2) translate(-182.5 -177.5)"><path d="M 178.02 254.51 C148.74,240.95 126.79,230.22 125.77,228.96 C123.51,226.17 123.50,220.83 125.75,218.09 C126.71,216.91 137.62,211.20 150.00,205.40 C204.29,179.94 230.74,168.00 232.87,168.00 C234.13,168.00 236.47,169.32 238.08,170.92 L 241.00 173.85 L 241.00 223.00 L 241.00 272.15 L 238.08 275.08 C235.970,277.18 234.22,277.98 231.83,277.94 C229.69,277.890 210.43,269.51 178.02,254.51 Z" fill="#fff"/><path d="M 127.31 182.59 L 124.50 180.17 L 124.00 134.08 C123.72,108.73 123.84,86.67 124.26,85.06 C124.68,83.45 126.20,81.20 127.65,80.06 C132.63,76.14 136.47,77.09 162.50,88.64 C221.69,114.92 235.68,121.41 238.25,123.81 C241.87,127.19 242.10,133.17 238.71,136.19 C235.40,139.14 136.01,184.90 132.81,184.96 C131.32,184.98 128.850,183.91 127.31,182.59 Z" fill="#fff"/></g></svg></span>
-<span class="tile-text"><span class="tile-name">Zliding</span><span class="tile-meta">001 · La meva startup</span></span>
-</button>
-<button class="tile" type="button" data-open="mascot-studio" data-keywords="002 mascot-studio mascot studio mascota mascotes personatge animacio svg rig springs idle web component mp4 gif  4 anatomies molles + idles web component · MP4 · GIF Kit d'animació Kit d'animació" aria-label="Obre Mascot Studio" aria-haspopup="dialog">
-<span class="icon"><svg aria-hidden="true" focusable="false" viewBox="2 2 60 60" width="100%" height="100%"><rect x="2" y="2" width="60" height="60" fill="#3ED3BE"/><rect x="19" y="21" width="9" height="14" rx="4.5" fill="#0F0F17"/><rect x="36" y="21" width="9" height="14" rx="4.5" fill="#0F0F17"/><path d="M25 44q7 5 14 0" fill="none" stroke="#0F0F17" stroke-width="3.5" stroke-linecap="round"/></svg></span>
-<span class="tile-text"><span class="tile-name">Mascot Studio</span><span class="tile-meta">002 · Kit d'animació</span></span>
-</button>
-<button class="tile" type="button" data-open="agentic-repo-kit" data-keywords="003 agentic-repo-kit agentic repo kit /repo-agents rulesync claude code codex cursor opencode github agents skills ia intel·ligencia artificial repositori revisió pla escriu un sol cop claude.md agents.md Skill d&#x27;IA" aria-label="Obre Agentic Repo Kit" aria-haspopup="dialog">
-<span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" width="100%" height="100%"><defs><linearGradient id="arkBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d36"/><stop offset="1" stop-color="#0e0f13"/></linearGradient></defs><rect width="256" height="256" fill="url(#arkBg)"/><g fill="none" stroke="#c8f53c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M74 196 116 88Q128 58 140 88L182 196"/><path d="M88 160h18"/></g><g fill="#0e0f13" stroke="#c8f53c" stroke-width="9"><circle cx="128" cy="72" r="15"/><circle cx="74" cy="196" r="15"/><circle cx="182" cy="196" r="15"/></g><circle cx="128" cy="160" r="21" fill="#ffffff"/><path d="M118.5 160.5l6.5 6.5 12.5-13.5" fill="none" stroke="#0e0f13" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="tile-text"><span class="tile-name">Agentic Repo Kit</span><span class="tile-meta">003 · Skill d&#x27;IA</span></span>
-</button>
-<button class="tile" type="button" data-open="memory-archive" data-keywords="004 memory archive conversations photos voice messages private on-device github memoria arxiu privat converses fotos missatges de veu audios dispositiu persones codi només al dispositiu whatsapp importa Arxiu privat Arxiu privat" aria-label="Obre Memory Archive" aria-haspopup="dialog">
-<span class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512" width="100%" height="100%"><rect width="512" height="512" fill="#5b45e0"/><g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"><rect x="161" y="121" width="190" height="270" rx="17"/><path d="M192 121V391"/></g><path fill="#ffffff" d="M272 312L222 262A35.36 35.36 0 0 1 272 212A35.36 35.36 0 0 1 322 262Z"/></svg></span>
-<span class="tile-text"><span class="tile-name">Memory Archive</span><span class="tile-meta">004 · Arxiu privat</span></span>
-</button>
-<button class="tile" type="button" data-open="graybox-factory" data-keywords="005 graybox factory graybox-factory make games ai make-games-ai game games joc jocs navegador threejs rapier vite playwright playtest caixes grises blender unreal claude code plugin Kit de jocs" aria-label="Obre Graybox Factory" aria-haspopup="dialog">
-<span class="icon"><img src="../assets/icons/graybox-factory.webp" alt="" width="384" height="384" style="width:100%;height:100%"></span>
-<span class="tile-text"><span class="tile-name">Graybox Factory</span><span class="tile-meta">005 · Kit de jocs</span></span>
-</button>
-<div class="soon" data-keywords="006 en construcció pròxima placa següent">
-<span class="soon-box" aria-hidden="true">
-<span class="soon-num">006</span>
-<span class="bricks"><span class="brick"></span><span class="brick"></span><span class="brick"></span></span>
-<span class="crane"><span></span><span></span></span>
-<span class="stripes"></span>
-</span>
-<span class="tile-text"><span class="tile-name">En construcció<span class="blink" aria-hidden="true">_</span></span><span class="tile-meta">006 · pròxima placa</span></span>
-</div>
-</div>
+<article class="txt proj" id="zliding" data-t="1" data-name="Zliding" aria-labelledby="t-zliding">
+<p class="n">001. La meva startup</p>
+<h2 id="t-zliding" tabindex="-1">Zliding</h2>
+<p class="d">Entra la teva web, surten TikToks. Els escriu, omple el calendari i els pot publicar per tu.</p>
+<p class="lk"><a class="btn" href="https://zliding.com" target="_blank" rel="noopener">Obre Zliding</a></p>
+</article>
 
-<p class="empty" id="empty" role="status" hidden>Res del prestatge coincideix amb “<span id="empty-q"></span>”.</p>
-</section>
+<article class="txt proj" id="mascot-studio" data-t="2" data-name="Mascot Studio" aria-labelledby="t-mascot-studio">
+<p class="n">002. Kit d'animació</p>
+<h2 id="t-mascot-studio" tabindex="-1">Mascot<br>Studio</h2>
+<p class="d">Mascotes que semblen vives, fetes amb codi. Moviment de veritat i reaccions al teu cursor.</p>
+<p class="lk"><a class="btn" href="https://rwxce.github.io/mascot-studio/" target="_blank" rel="noopener" aria-label="Obre el projecte Mascot Studio">Obre el projecte</a><a href="https://github.com/rwxce/mascot-studio" aria-label="Codi de Mascot Studio a GitHub">Codi</a></p>
+</article>
+
+<article class="txt proj" id="agentic-repo-kit" data-t="3" data-name="Agentic Repo Kit" aria-labelledby="t-agentic-repo-kit">
+<p class="n">003. Skill d'IA</p>
+<h2 id="t-agentic-repo-kit" tabindex="-1">Agentic<br>Repo Kit</h2>
+<p class="d">Mira el teu repo i proposa els agents i les skills que necessita. No escriu res sense el teu vistiplau.</p>
+<p class="lk"><a class="btn" href="https://rwxce.github.io/agentic-repo-kit/ca/" target="_blank" rel="noopener" aria-label="Obre el projecte Agentic Repo Kit">Obre el projecte</a><a href="https://github.com/rwxce/agentic-repo-kit" aria-label="Codi d'Agentic Repo Kit a GitHub">Codi</a></p>
+</article>
+
+<article class="txt proj" id="memory-archive" data-t="4" data-name="Memory Archive" aria-labelledby="t-memory-archive">
+<p class="n">004. Arxiu privat</p>
+<h2 id="t-memory-archive" tabindex="-1">Memory<br>Archive</h2>
+<p class="d">Importa el xat de WhatsApp i recupera missatges, fotos i veus de la gent que t'importa. Res no surt del teu dispositiu.</p>
+<p class="lk"><a class="btn" href="https://rwxce.github.io/memory-archive/" target="_blank" rel="noopener" aria-label="Obre el projecte Memory Archive">Obre el projecte</a><a href="https://github.com/rwxce/memory-archive" aria-label="Codi de Memory Archive a GitHub">Codi</a></p>
+</article>
+
+<article class="txt proj" id="graybox-factory" data-t="5" data-name="Graybox Factory" aria-labelledby="t-graybox-factory">
+<p class="n">005. Kit de jocs</p>
+<h2 id="t-graybox-factory" tabindex="-1">Graybox<br>Factory</h2>
+<p class="d">Primer caixes grises, després una IA que juga cada versió, i al final art que encaixa.</p>
+<p class="lk"><a class="btn" href="https://rwxce.github.io/graybox-factory/" target="_blank" rel="noopener" aria-label="Obre el projecte Graybox Factory">Obre el projecte</a><a href="https://github.com/rwxce/graybox-factory" aria-label="Codi de Graybox Factory a GitHub">Codi</a></p>
+</article>
+
+<article class="txt proj" id="under-construction" data-t="6" data-name="En construcció" aria-labelledby="t-soon">
+<p class="n">006</p>
+<h2 id="t-soon" tabindex="-1"><span aria-hidden="true">En cons-<br>trucció</span><span class="sr-only">En construcció</span></h2>
+<p class="d">El lloc ja hi és. Falta el projecte.</p>
+</article>
 </main>
 
-<dialog class="sheet" id="sheet" data-lenis-prevent data-prev="Anterior" data-next="Següent">
-<div class="sheet-in">
-<div class="sheet-top"><button class="navbtn sheet-close" type="button" data-close aria-label="Tanca"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
-
-<article class="plate plate-zl" aria-labelledby="card-zliding" data-card="zliding" data-name="Zliding">
-<div class="plate-body">
-<div class="plate-meta"><span class="plate-num">001</span><span class="plate-kind">La meva startup</span></div>
-<div class="z-titles">
-<h3 id="card-zliding">Zliding<span class="z-dot">.</span></h3>
-<p class="z-tag">Entra la teva web. <span>Surten TikToks.</span></p>
+<nav class="index" data-index aria-label="Projectes">
+<a class="num" data-go="1" href="#zliding" aria-label="001 Zliding"><i></i>001</a>
+<a class="num" data-go="2" href="#mascot-studio" aria-label="002 Mascot Studio"><i></i>002</a>
+<a class="num" data-go="3" href="#agentic-repo-kit" aria-label="003 Agentic Repo Kit"><i></i>003</a>
+<a class="num" data-go="4" href="#memory-archive" aria-label="004 Memory Archive"><i></i>004</a>
+<a class="num" data-go="5" href="#graybox-factory" aria-label="005 Graybox Factory"><i></i>005</a>
+<a class="num" data-go="6" href="#under-construction" aria-label="006 En construcció"><i></i>006</a>
+</nav>
+<div class="seed" data-seed aria-hidden="true"></div>
+<p class="sr-only" role="status" data-spoken></p>
 </div>
-<p class="plate-desc">Contingut per al teu SaaS o app, en pilot automàtic. Llegeix la teva web, escriu les publicacions de fotos, omple el teu calendari i les pot publicar per tu.</p>
-<div class="actions">
-<a class="cta" href="https://zliding.com" target="_blank" rel="noopener">Obrir Zliding <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M6 4h8v8"/></svg></a>
-<span class="z-url">zliding.com</span>
-</div>
-</div>
-<div class="z-art" aria-hidden="true">
-<div class="z-glow"></div>
-<div class="z-inner">
-<div class="fl z-site"><div class="z-site-card">
-<div class="z-site-bar"><span class="z-dots"><span></span><span></span><span></span></span><span class="z-address"><span class="ztype">yourapp.com</span><span class="z-caret blink"></span></span></div>
-<div class="z-site-body"><span class="z-brand"><span></span>YourApp</span><span class="z-site-head">La manera tranquil·la de portar la setmana.</span><span class="z-line" style="width:84%"></span><span class="z-line" style="width:62%"></span><span class="z-hero zscan"></span></div>
-</div><span class="z-drop"></span></div>
-<div class="z-stack">
-<div class="z-back z-b1"><div></div></div>
-<div class="z-back z-b2"><div></div></div>
-<div class="fl z-phone-fl"><span class="z-drop z-drop-phone"></span><div class="z-phone"><div class="z-screen">
-<div class="z-track ztrack"><div class="z-slide z-sl0"><span class="z-n">01</span><span class="z-chip">YourApp</span><span class="z-hook">POV: ningú sap que la teva app existeix</span></div><div class="z-slide z-sl1"><span class="z-n">02</span><span class="z-chip">YourApp</span><span class="z-hook">La teva web, en 7 TikToks</span></div><div class="z-slide z-sl2"><span class="z-n">03</span><span class="z-chip">YourApp</span><span class="z-hook">El que ningú t&#x27;explica del llançament</span></div><div class="z-slide z-sl3"><span class="z-n">04</span><span class="z-chip">YourApp</span><span class="z-hook">5 idees amagades a la teva web</span></div></div>
-<div class="z-shade-top"></div><div class="z-shade-bottom"></div>
-<div class="z-tabs"><span class="z-dim">Seguint</span><span class="z-active">Per a tu<span></span></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>
-<div class="z-bars"><span><i class="zs0"></i></span><span><i class="zs1"></i></span><span><i class="zs2"></i></span><span><i class="zs3"></i></span></div>
-<div class="z-rail"><span class="z-avatar">YA<span>+</span></span>
-<span class="z-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FF3B5C" stroke="#FF3B5C" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>12.5K</span></span>
-<span class="z-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg><span>318</span></span>
-<span class="z-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>1.1K</span></span>
-<span class="z-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg><span>Compartir</span></span>
-<span class="z-disc spin"><span></span></span></div>
-<div class="z-caption"><span class="z-handle">@yourapp</span><span class="z-cap">La teva web, en 4 slides. #saas #buildinpublic</span><span class="z-sound"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M9 18V5l11-2v13" fill="none" stroke="#FFFFFF" stroke-width="2.4"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>so original · yourapp</span></div>
-<div class="z-nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A9DB0" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.8 3 6"/></svg><span class="z-plus">+</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A9DB0" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5h18v12H8l-5 4Z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A9DB0" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
-</div></div></div>
-</div>
-<div class="zpop z-toast"><div><svg aria-hidden="true" width="30" height="30" viewBox="0 0 360 360"><circle cx="180" cy="180" r="162" fill="#1622EE"/><g transform="translate(-2.5 2.25)"><path d="M 178.02 254.51 C148.74,240.95 126.79,230.22 125.77,228.96 C123.51,226.17 123.50,220.83 125.75,218.09 C126.71,216.91 137.62,211.20 150.00,205.40 C204.29,179.94 230.74,168.00 232.87,168.00 C234.13,168.00 236.47,169.32 238.08,170.92 L 241.00 173.85 L 241.00 223.00 L 241.00 272.15 L 238.08 275.08 C235.970,277.18 234.22,277.98 231.83,277.94 C229.69,277.89 210.43,269.51 178.02,254.51 Z" fill="#fff"/><path d="M 127.31 182.59 L 124.50 180.17 L 124.00 134.08 C123.72,108.73 123.84,86.67 124.26,85.06 C124.68,83.45 126.20,81.20 127.65,80.06 C132.63,76.14 136.47,77.09 162.50,88.64 C221.69,114.92 235.68,121.41 238.25,123.81 C241.87,127.19 242.10,133.17 238.71,136.19 C235.40,139.14 136.01,184.90 132.81,184.96 C131.32,184.98 128.85,183.91 127.31,182.59 Z" fill="#fff"/></g></svg><span class="z-toast-text"><strong>Publicat</strong><span>autopilot · dj. 9:00</span></span><span class="z-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></div></div>
-</div>
-</div>
-</article>
-
-<article class="plate plate-ms" aria-labelledby="card-mascot-studio" data-card="mascot-studio" data-name="Mascot Studio">
-<div class="plate-body">
-<div class="plate-meta"><span class="plate-num">002</span><span class="plate-kind">Kit d'animació</span></div>
-<h3 id="card-mascot-studio">Mascot<br>Studio<span class="ms-dot">.</span></h3>
-<p class="plate-desc">Mascotes que semblen vives, fetes amb codi. Cossos i estils diferents, contorns nets i moviment de veritat: molles, idles i reaccions al teu cursor.</p>
-<ul class="tags"><li>4 anatomies</li><li>molles + idles</li><li>web component · MP4 · GIF</li></ul>
-<div class="actions">
-<a class="cta" href="https://rwxce.github.io/mascot-studio/" target="_blank" rel="noopener" aria-label="Obre Mascot Studio">Obre el projecte <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M6 4h8v8"/></svg></a>
-<a class="src" href="https://github.com/rwxce/mascot-studio" target="_blank" rel="noopener" aria-label="Codi de Mascot Studio a GitHub">Codi a GitHub</a>
-</div>
-</div>
-<div class="ms-art" aria-hidden="true">
-<div class="ms-stage">
-<div class="ms-live" data-nodi-live data-styles="sticker,ink,low-poly,bauhaus,anime"><div class="ms-c-nodi" data-fallback><svg viewBox="0 0 160 160"><defs><radialGradient id="msGlowA"><stop offset="0" stop-color="#3FE0CF" stop-opacity=".45"/><stop offset="1" stop-color="#3FE0CF" stop-opacity="0"/></radialGradient><linearGradient id="msNodiBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0d3"/><stop offset="1" stop-color="#2EC4B6"/></linearGradient><linearGradient id="msNodiKnob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8c"/><stop offset="1" stop-color="#FF6B5B"/></linearGradient></defs><circle cx="80" cy="96" r="70" fill="url(#msGlowA)"/><ellipse class="ms-shadow ms-nodi-sh" cx="80" cy="148" rx="40" ry="5"/><g class="ms-nodi"><g class="ms-nodi-turn"><g class="ms-nodi-hl"><path d="M80 108L44 138" stroke="#16786F" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="42" cy="139" r="8" fill="url(#msNodiKnob)"/></g><g class="handle-r ms-nodi-hr"><path d="M80 108L120 70" stroke="#16786F" stroke-width="6" stroke-linecap="round" fill="none"/><g class="knob ms-nodi-knob"><circle cx="122" cy="68" r="9" fill="url(#msNodiKnob)"/></g></g><rect x="48" y="76" width="64" height="64" rx="16" fill="url(#msNodiBody)"/><g class="ms-blink"><ellipse cx="68" cy="104" rx="4.4" ry="5.8" fill="#0E2A33"/><ellipse cx="92" cy="104" rx="4.4" ry="5.8" fill="#0E2A33"/><circle cx="66.6" cy="101.8" r="1.6" fill="#fff"/><circle cx="90.6" cy="101.8" r="1.6" fill="#fff"/></g><ellipse cx="59" cy="115" rx="5" ry="3" fill="#FF9F8F" opacity=".45"/><ellipse cx="101" cy="115" rx="5" ry="3" fill="#FF9F8F" opacity=".45"/><path d="M73 114q7 7 14 0" fill="none" stroke="#0E2A33" stroke-width="2.6" stroke-linecap="round"/></g></g></svg></div></div>
-<span class="ms-label"><b>nodi</b><span data-nodi-style>sticker · ink · low-poly · bauhaus · anime</span></span>
-</div>
-</div>
-</article>
-
-<article class="plate plate-kit" aria-labelledby="card-agentic-repo-kit" data-card="agentic-repo-kit" data-name="Agentic Repo Kit">
-<div class="plate-body">
-<div class="plate-meta"><span class="plate-num">003</span><span class="plate-kind">Skill d&#x27;IA</span></div>
-<h3 id="card-agentic-repo-kit">Agentic<br>Repo Kit</h3>
-<p class="plate-desc">Mira el teu repo i proposa els agents i les skills que necessita, cadascun amb la línia de codi que el justifica. No escriu res sense el teu vistiplau. Després els escriu un sol cop, amb rulesync, per a Claude Code, Codex, Cursor i OpenCode.</p>
-<ul class="tags"><li>/repo-agents</li><li>agents + skills</li><li>rulesync</li></ul>
-<div class="actions">
-<a class="cta" href="https://rwxce.github.io/agentic-repo-kit/ca/" target="_blank" rel="noopener" aria-label="Obre Agentic Repo Kit">Obre el projecte <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M6 4h8v8"/></svg></a>
-<a class="src" href="https://github.com/rwxce/agentic-repo-kit" aria-label="Codi d&#x27;Agentic Repo Kit a GitHub">Codi a GitHub</a>
-</div>
-</div>
-<div class="kit-art" aria-hidden="true">
-<div class="kit-tilt"><div class="kit-window">
-<div class="kit-bar"><div class="kit-dot3"><span></span><span></span><span></span></div><span class="kit-bar-label">conversa d&#x27;exemple</span></div>
-<div class="kit-demo">
-<ol class="kit-phases"><li>Mira</li><li>Pregunta</li><li>Proposa</li><li>Escriu</li><li>Comprova</li></ol>
-<div class="kit-chat">
-<p class="kit-you">/repo-agents</p>
-<div class="kit-agent" data-phase="0"><p class="kit-kicker">Mira i pregunta</p>
-<p class="kit-say">He trobat una app de reserves: pagaments, una zona de clients i un CLAUDE.md del març. Fas servir Claude Code i Codex. En què s&#x27;equivoquen sovint els agents?</p></div>
-<p class="kit-you" data-phase="1">S&#x27;obliden de comprovar de qui és la reserva.</p>
-<div class="kit-agent" data-phase="2"><p class="kit-kicker">Proposa</p>
-<p class="kit-say">Proposo:</p>
-<div class="kit-rows">
-<p class="kit-row is-dot"><i></i><b>diff-reviewer</b><span>l&#x27;accés es comprova a mà en 6 llocs <em>→ src/api/bookings.ts:41</em></span></p>
-<p class="kit-row is-dot"><i></i><b>plan-feature</b><span>3 mòduls llegeixen la mateixa taula <em>→ src/db/schema.ts:12</em></span></p>
-<p class="kit-row is-warn"><i></i><b>CLAUDE.md</b><span>es queda; 2 ordres ja no existeixen <em>→ CLAUDE.md:18</em></span></p>
-</div>
-<p class="kit-say">Encara no he escrit res. Endavant?</p></div>
-<p class="kit-you">endavant</p>
-<div class="kit-agent" data-phase="3"><p class="kit-kicker">Escriu i comprova</p>
-<div class="kit-rows">
-<p class="kit-row is-ok"><i></i><b>escriu</b><span>una sola font <em>→ .rulesync/</em></span></p>
-<p class="kit-row is-ok"><i></i><b>genera</b><span>els fitxers de Claude Code i Codex</span></p>
-<p class="kit-row is-ok" data-phase="4"><i></i><b>comprova</b><span>el que tenies continua allà</span></p>
-</div></div>
-</div>
-<div class="kit-foot"><p class="kit-composer"><span class="kit-input">/repo-agents</span></p><span class="kit-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span></div>
-</div>
-</div></div>
-</div>
-</article>
-
-<article class="plate plate-mem" aria-labelledby="card-memory-archive" data-card="memory-archive" data-name="Memory Archive">
-<div class="mem-art" aria-hidden="true">
-<div class="fl fl-chat"><div><span class="drop"></span><div class="card">
-<span class="bar" style="width:92%;background:#14153A"></span>
-<span class="bar" style="width:74%;background:#14153A"></span>
-<span class="bar" style="width:40%;background:#9AA0E6"></span>
-</div></div></div>
-<div class="fl fl-photo"><div><span class="drop"></span><div class="card">
-<div class="photo"><svg viewBox="0 0 100 100"><circle class="sun" cx="70" cy="34" r="12" fill="#FFD166"/><path d="M0 100V70l26-26 22 24 14-14 38 34v12Z" fill="#8D93E0"/><path d="M0 100V84l30-20 28 18 18-10 24 16v12Z" fill="#CDD2FF"/></svg></div>
-<div class="photo-lines"><span class="bar" style="width:62%;background:#14153A"></span><span class="bar" style="width:34%;background:#9AA0E6"></span></div>
-</div></div></div>
-<div class="fl fl-person"><div><span class="drop"></span><div class="card">
-<div class="person-row"><span class="avatar"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="10" r="5" fill="#14153A"/><path d="M3 26c0-6 4.5-9 10-9s10 3 10 9Z" fill="#14153A"/></svg></span><span class="person-lines"><span class="bar" style="width:70%;background:#14153A"></span><span class="bar" style="width:44%;background:#9AA0E6"></span></span><svg class="heart" width="22" height="20" viewBox="0 0 22 20"><path d="M11 19S1 12.6 1 6.4A5 5 0 0 1 11 4a5 5 0 0 1 10 2.4C21 12.6 11 19 11 19Z" fill="#FF5A7A"/></svg></div>
-</div></div></div>
-<div class="fl fl-voice"><div><span class="drop"></span><div class="card">
-<div class="voice-row"><span class="play"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1v12l10-6Z" fill="#14153A"/></svg></span><span class="wv"><span style="height:10px"></span><span style="height:22px"></span><span style="height:30px"></span><span style="height:16px"></span><span style="height:26px"></span><span style="height:34px"></span><span style="height:18px"></span><span style="height:8px"></span><span style="height:24px"></span><span style="height:32px"></span><span style="height:20px"></span><span style="height:12px"></span><span style="height:28px"></span><span style="height:18px"></span><span style="height:30px"></span><span style="height:14px"></span><span style="height:22px"></span><span style="height:10px"></span><span style="height:26px"></span><span style="height:16px"></span><span style="height:8px"></span><span style="height:20px"></span><span style="height:28px"></span><span style="height:12px"></span></span></div>
-<span class="track"><span></span></span>
-</div></div></div>
-</div>
-<div class="plate-body">
-<div class="plate-meta"><span class="plate-num">004</span><span class="plate-kind">Arxiu privat</span></div>
-<h3 id="card-memory-archive">Memory<br>Archive</h3>
-<p class="plate-desc">Guarda les converses, fotos i missatges de veu de les persones que t&#x27;importen. Tot es queda al teu dispositiu.</p>
-<ul class="tags"><li>només al dispositiu</li><li>importa WhatsApp</li></ul>
-<div class="actions">
-<a class="cta" href="https://rwxce.github.io/memory-archive/" target="_blank" rel="noopener" aria-label="Obre Memory Archive">Obre el projecte <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M6 4h8v8"/></svg></a>
-<a class="src" href="https://github.com/rwxce/memory-archive" aria-label="Codi de Memory Archive a GitHub">Codi a GitHub</a>
-</div>
-</div>
-</article>
-
-<article class="plate plate-mg" aria-labelledby="card-graybox-factory" data-card="graybox-factory" data-name="Graybox Factory">
-<div class="plate-body">
-<div class="plate-meta"><span class="plate-num">005</span><span class="plate-kind">Kit de jocs</span></div>
-<h3 id="card-graybox-factory">Graybox<br>Factory</h3>
-<p class="plate-desc">Fes jocs amb el teu agent de programació com ho fan els estudis: primer caixes grises, una IA que juga cada versió i després art que encaixa. Amb 90 guies i dos jocs per jugar.</p>
-<ul class="tags"><li>proves amb IA</li><li>Three.js · Rapier · Vite</li><li>qualsevol agent</li></ul>
-<div class="actions">
-<a class="cta" href="https://rwxce.github.io/graybox-factory/" target="_blank" rel="noopener" aria-label="Obre Graybox Factory">Obre el projecte <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M6 4h8v8"/></svg></a>
-<a class="src" href="https://github.com/rwxce/graybox-factory" aria-label="Codi de Graybox Factory a GitHub">Codi a GitHub</a>
-</div>
-</div>
-<div class="mg-art" aria-hidden="true"><div class="mg-stage"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="mgL"><polygon points="0,0 190,0 150,400 0,400"/></clipPath><clipPath id="mgR"><polygon points="190,0 400,0 400,400 150,400"/></clipPath></defs><g clip-path="url(#mgL)"><rect width="400" height="400" fill="#a3a3a3"/><rect y="300" width="400" height="100" fill="#7f7f7f"/><rect x="220" y="285" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="250" y="285" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="280" y="285" width="29" height="14" rx="2" fill="#cacaca"/><rect x="310" y="285" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="340" y="285" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="235" y="270" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="265" y="270" width="29" height="14" rx="2" fill="#cacaca"/><rect x="295" y="270" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="325" y="270" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="220" y="255" width="29" height="14" rx="2" fill="#cacaca"/><rect x="250" y="255" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="280" y="255" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="310" y="255" width="29" height="14" rx="2" fill="#cacaca"/><rect x="340" y="255" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="235" y="240" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="265" y="240" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="295" y="240" width="29" height="14" rx="2" fill="#cacaca"/><rect x="325" y="240" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="280" y="225" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="310" y="225" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="340" y="225" width="29" height="14" rx="2" fill="#cacaca"/><rect x="265" y="210" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="295" y="210" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="325" y="210" width="29" height="14" rx="2" fill="#cacaca"/><rect x="280" y="195" width="29" height="14" rx="2" fill="#cacaca"/><rect x="310" y="195" width="29" height="14" rx="2" fill="#bdbdbd"/><rect x="340" y="195" width="29" height="14" rx="2" fill="#b1b1b1"/><rect x="196" y="214" width="29" height="14" rx="2" fill="#bdbdbd" transform="rotate(24 210 221)"/><rect x="186" y="170" width="29" height="14" rx="2" fill="#b1b1b1" transform="rotate(-30 200 177)"/><rect x="238" y="150" width="29" height="14" rx="2" fill="#cacaca" transform="rotate(40 252 157)"/><rect x="210" y="120" width="29" height="14" rx="2" fill="#bdbdbd" transform="rotate(-12 224 127)"/><g transform="translate(32 196) scale(2.6)"><g fill="#e2e2e2"><rect x="24.5" y="15" width="5" height="4" rx="1"/><rect x="34.5" y="15" width="5" height="4" rx="1"/><rect x="21" y="18" width="22" height="13" rx="2.5"/></g><rect x="8" y="29" width="46" height="14" rx="3.5" fill="#c4c4c4"/><rect x="26" y="21" width="12" height="7" rx="1.5" fill="#9a9a9a"/><g fill="#505050"><circle cx="20" cy="44" r="7.5"/><circle cx="43" cy="44" r="7.5"/></g><g fill="#e2e2e2"><circle cx="20" cy="44" r="2.6"/><circle cx="43" cy="44" r="2.6"/></g></g></g><g clip-path="url(#mgR)"><rect width="400" height="400" fill="#1b1033"/><rect y="300" width="400" height="100" fill="#2b1b4f"/><rect x="220" y="285" width="29" height="14" rx="2" fill="#ffc53d"/><rect x="250" y="285" width="29" height="14" rx="2" fill="#ff7a45"/><rect x="280" y="285" width="29" height="14" rx="2" fill="#ff4d6d"/><rect x="310" y="285" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="340" y="285" width="29" height="14" rx="2" fill="#00bbf9"/><rect x="235" y="270" width="29" height="14" rx="2" fill="#ff7a45"/><rect x="265" y="270" width="29" height="14" rx="2" fill="#ff4d6d"/><rect x="295" y="270" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="325" y="270" width="29" height="14" rx="2" fill="#00bbf9"/><rect x="220" y="255" width="29" height="14" rx="2" fill="#ff4d6d"/><rect x="250" y="255" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="280" y="255" width="29" height="14" rx="2" fill="#00bbf9"/><rect x="310" y="255" width="29" height="14" rx="2" fill="#ffc53d"/><rect x="340" y="255" width="29" height="14" rx="2" fill="#ff7a45"/><rect x="235" y="240" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="265" y="240" width="29" height="14" rx="2" fill="#00bbf9"/><rect x="295" y="240" width="29" height="14" rx="2" fill="#ffc53d"/><rect x="325" y="240" width="29" height="14" rx="2" fill="#ff7a45"/><rect x="280" y="225" width="29" height="14" rx="2" fill="#ff7a45"/><rect x="310" y="225" width="29" height="14" rx="2" fill="#ff4d6d"/><rect x="340" y="225" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="265" y="210" width="29" height="14" rx="2" fill="#ff7a45"/><rect x="295" y="210" width="29" height="14" rx="2" fill="#ff4d6d"/><rect x="325" y="210" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="280" y="195" width="29" height="14" rx="2" fill="#9b5de5"/><rect x="310" y="195" width="29" height="14" rx="2" fill="#00bbf9"/><rect x="340" y="195" width="29" height="14" rx="2" fill="#ffc53d"/><rect class="mg-fly mg-fly0" x="196" y="214" width="29" height="14" rx="2" fill="#ffc53d" transform="rotate(24 210 221)"/><rect class="mg-fly mg-fly1" x="186" y="170" width="29" height="14" rx="2" fill="#ff7a45" transform="rotate(-30 200 177)"/><rect class="mg-fly mg-fly2" x="238" y="150" width="29" height="14" rx="2" fill="#ff4d6d" transform="rotate(40 252 157)"/><rect class="mg-fly mg-fly3" x="210" y="120" width="29" height="14" rx="2" fill="#9b5de5" transform="rotate(-12 224 127)"/><g transform="translate(32 196) scale(2.6)"><g fill="#fff6ec"><rect x="24.5" y="15" width="5" height="4" rx="1"/><rect x="34.5" y="15" width="5" height="4" rx="1"/><rect x="21" y="18" width="22" height="13" rx="2.5"/></g><rect x="8" y="29" width="46" height="14" rx="3.5" fill="#ff5a1f"/><rect x="26" y="21" width="12" height="7" rx="1.5" fill="#ff5a1f"/><g fill="#1e0f08"><circle cx="20" cy="44" r="7.5"/><circle cx="43" cy="44" r="7.5"/></g><g fill="#fff6ec"><circle cx="20" cy="44" r="2.6"/><circle cx="43" cy="44" r="2.6"/></g></g></g><path d="M190 0 150 400" stroke="#fff6ec" stroke-width="3"/></svg><span class="mg-label mg-label-l">caixes grises</span><span class="mg-label mg-label-r">amb art</span></div></div>
-</article>
-
-<div class="sheet-nav">
-<button class="navbtn" type="button" data-step="-1"><span aria-hidden="true">‹</span><span class="nav-name"></span></button>
-<span class="sheet-count" aria-live="polite"></span>
-<button class="navbtn" type="button" data-step="1"><span class="nav-name"></span><span aria-hidden="true">›</span></button>
-</div>
-</div>
-</dialog>
-
-<footer class="site-footer">
-<div class="wordmark" aria-hidden="true">rw<span class="tilt"><span class="chip-accent">x</span></span>ce</div>
-<div class="foot-row">
-<span>Von · 2026</span>
-<a href="https://github.com/rwxce">github.com/rwxce</a>
-</div>
-</footer>
-
-</div>
-</div>
-<script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/smooth-scroll.js"></script>
-<script src="../assets/kit-demo.js"></script>
-<script src="../assets/site.js"></script>
-<script src="../assets/vendor/nodi-live.js" defer></script>
+<script type="application/json" id="toy-texts">
+{
+  "toys": [
+    {
+      "label": "Prova Zliding",
+      "site": "lateva.app",
+      "posts": [
+        ["Ningú sap que la teva app existeix", "I no és culpa del producte.", "És que encara no ho has explicat."],
+        ["La teva web, en 7 TikToks", "1 web. 7 idees. Zero reunions.", "Tu només les revises."],
+        ["El que ningú t'explica", "Fer un post és fàcil.", "Fer-ne un cada dia, no."],
+        ["5 idees amagades a la web", "Preus. Dubtes. Abans i després.", "Ja les tens escrites."]
+      ],
+      "days": ["dilluns", "dimarts", "dimecres", "dijous"],
+      "phone": "Mòbil amb posts d'exemple. Fletxes a dreta i esquerra per passar de frase, amunt i avall per canviar de post.",
+      "following": "Seguint",
+      "forYou": "Per a tu",
+      "like": "M'agrada",
+      "url": "Posa-hi la teva web",
+      "go": "Surten TikToks",
+      "reading": "Llegint…",
+      "again": "Torna-hi"
+    },
+    {"label": "Prova Mascot Studio", "hint": "Toca-la. O estira-la i deixa-la anar.", "face": "Toca o estira la mascota"},
+    {
+      "label": "Prova Agentic Repo Kit",
+      "hold": "Mantén<br>premut",
+      "again": "Torna-hi",
+      "say": {
+        "idle": "Això és el teu repo. Encara no he escrit res.",
+        "read": "Llegint el codi…",
+        "done": "5 agents a punt. Toca'n un.",
+        "0": "Reviso el pla abans que l'aprovis: què trencaria i què t'has deixat.",
+        "1": "Construeixo el pla aprovat. Si no encaixa amb el codi, paro i t'ho dic.",
+        "2": "Reviso el canvi acabat: seguretat, accessos i dades. Només llegeixo.",
+        "3": "Faig la interfície i envio cada decisió de disseny a la skill que toca.",
+        "40": "Especialista en Convex. Consulto la documentació oficial abans que ningú escrigui.",
+        "41": "Especialista en Infisical. N'hi ha un per cada proveïdor que surti al teu codi.",
+        "42": "Especialista en Cloudflare. Si el teu repo no el fa servir, no apareixo.",
+        "43": "Especialista en Stripe. Responc dubtes de l'API, no toco el codi.",
+        "44": "Especialista en Supabase. Un, tres o cap: depèn del que tinguis."
+      }
+    },
+    {
+      "label": "Prova Memory Archive",
+      "choose": "Tria persona",
+      "year": "Any",
+      "quoteMark": "«",
+      "zip": "Xat de<br>WhatsApp.zip",
+      "kinds": {"msg": "Missatge del {y}", "photo": "Foto del {y}", "voice": "Missatge de veu del {y}", "quote": "Frase del {y}"},
+      "people": [
+        {
+          "name": "Mama",
+          "memories": [
+            ["msg", 2016, "Porta'm una postal, encara que sigui de l'aeroport.", "3 de juliol del 2016", "Tracte fet."],
+            ["photo", 2019, "Mira com han quedat les tomaqueres", "plants"],
+            ["voice", 2020, 24],
+            ["quote", 2022, "El millor moment del dia és el cafè de les cinc."],
+            ["msg", 2024, "Bon any nou, carinyo! Que et sigui molt bo.", "30 de desembre del 2024", "Un petó, mama."]
+          ]
+        },
+        {
+          "name": "Avi Josep",
+          "memories": [
+            ["photo", 2017, "La collita del dia", "basket"],
+            ["msg", 2018, "Les tomaqueres de la solana han sortit enormes.", "8 de setembre del 2018", "És el sol, avi!"],
+            ["voice", 2019, 51],
+            ["quote", 2020, "He anat a pescar amb el veí. No ha picat res."],
+            ["msg", 2021, "Bon dia! Ja he fet el cafè.", "Diumenge", "Ens veiem diumenge."]
+          ]
+        },
+        {
+          "name": "Laia",
+          "memories": [
+            ["msg", 2016, "Tu ets boig, ho saps?", "2016", "Boja, tu!"],
+            ["quote", 2019, "Et recordes aquell viatge a la costa?"],
+            ["photo", 2021, "La costa, tots junts", "coast"],
+            ["voice", 2022, 33],
+            ["msg", 2024, "Em passes la recepta dels canelons?", "2024", "Ara mateix."]
+          ]
+        },
+        {
+          "name": "Marc",
+          "memories": [
+            ["msg", 2018, "Jo porto el vi, tu el formatge, d'acord?", "2018", "Tracte fet."],
+            ["photo", 2019, "Fotos de la ruta", "hike"],
+            ["voice", 2021, 22],
+            ["msg", 2022, "Quedem a les set davant del cinema?", "2022", "Ens veiem allà!"],
+            ["quote", 2023, "Un dia d'aquests fem una excursió."]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Prova Graybox Factory",
+      "game": "Joc de prova: prem per atacar",
+      "aiPlays": "Lluita la IA. Clica i entres tu.",
+      "youPlay": "Lluites tu. Clica per atacar.",
+      "art": "Posa-hi art",
+      "replay": "Torna-ho a veure",
+      "choose": "Tria personatge",
+      "heroes": ["Guerrer", "Arquera", "Maga", "Nigromant"]
+    }
+  ]
+}
+</script>
 </body>
 </html>
