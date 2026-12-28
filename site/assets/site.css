@@ -427,7 +427,7 @@ img, svg { display: block; }
 .sheet-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; color: #fff; }
 .sheet-nav .navbtn:first-child { justify-self: start; }
 .sheet-nav .navbtn:last-child { justify-self: end; }
-.nav-name { min-width: 0; overflow-wrap: anywhere; }
+.nav-name { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 html.sheet-open { overflow: hidden; }
 @media (max-width: 640px) { .sheet { padding: 12px; } .navbtn { padding-inline: 12px; font-size: 12px; } .sheet-close { padding: 0; } .sheet-nav { gap: 8px; font-size: 12px; } }
 /* Without JavaScript there is no way to open the sheet: show the cards on the page instead. */
