@@ -1,20 +1,30 @@
 # rwxce
 
-Static shelf site in `site/` (en at the root, `es/`, `ca/`), deployed by `pages.yml` on push to `main`.
+Static shelf site in `site/` (en at the root, `es/`, `ca/`), deployed by `pages.yml` on push to `main`. No framework, no build step and no request to another site.
 
 ## The shelf
 
-The shelf is a grid of app-style icons; clicking one opens its card (the plate) in a modal with previous / next.
+One full screen per project along a helix that never stops: the cover, then each project with its toy, then "under construction". The HTML of each page is a complete document by itself (without JavaScript it is read from top to bottom); `site/assets/shelf.js` turns it into the scene, and if it fails the document stays.
 
-- A new project adds, in en, es and ca: one `.tile` (`data-open`, `data-keywords`, icon) in `#apps` and one `article.plate` (`data-card`, `data-name`, same key) in `#sheet`, in the same order, with the next number. Move the "under construction" slot and the hero counter up by one.
-- Visible names are written as words, without hyphens ("Agentic Repo Kit"): tile, card title, `data-name` and `aria-label`. Links, ids, `data-open` and `data-card` keep the repository name (`agentic-repo-kit`), and `data-keywords` has both, so that the search finds either.
-- Current numbers: 001 Zliding, 002 Mascot Studio, 003 Agentic Repo Kit, 004 Memory Archive, 005 Graybox Factory.
+- `site/assets/shelf.js`: navigation (`go(k)` is the only way to change screen: wheel, touch, keys, index, `#id` and focus all use it), layout (`measure`) and the frame loop, which stops while the tab is hidden.
+- `site/assets/scene.js`: colours of each screen (`PAL`), the letters and the helix, in WebGL (`makeGL`) and in plain canvas when there is no WebGL (`makeFlat`).
+- `site/assets/toys/`: one module per toy, with `html(t)` and `mount(card, env)`. Their texts are in each page, in `#toy-texts`, never in the module.
+- `site/favicon.svg` is the logo, in the browser tab and in the bar. Do not redraw it.
 
-## Plate height rule
+### Adding a project
 
-Every project card in the sheet must be as tall as Zliding's card in the two-column layout, from 1280px up, so previous / next never makes the modal jump.
+1. In en, es and ca: one `article.txt.proj` before "under construction" (`id`, `data-t`, `data-name`), its `a.num` in the index and its texts in `#toy-texts`, all in the same order. Move "under construction" up by one.
+2. In `scene.js`, one row in `PAL`, before the last one. In `shelf.js`, its toy in `TOYS` and its colour in `SEED`; `GAME` is the number of Graybox Factory.
+3. If its page is not `https://rwxce.github.io/<id>/` or it has no public code, add it to `OTHER` in `ci/check-shelf.mjs`. Never link a private repository.
 
-- The art column is a square (`aspect-ratio: 1; max-width: 600px`) and the plate padding is `clamp(28px, 4.4vw, 64px)`. Both live in the `@media (min-width: 1280px)` block at the end of `site/assets/site.css`.
-- A new plate joins that block; never use a fixed px `min-height` (Zliding's height follows the viewport width).
-- Before pushing, run `node ci/check-plate-heights.mjs`: it opens every card at 1440 and 1280 in en, es and ca and the heights must match within 2px. Below 1280 the text may exceed the square, so natural height is accepted.
-- Single-column (mobile) cards keep their natural height.
+- Visible names are written as words, without hyphens ("Agentic Repo Kit"): title, `data-name` and `aria-label`. Links and ids keep the repository name (`agentic-repo-kit`): old links such as `#agentic-repo-kit` must still arrive.
+- Current numbers: 001 Zliding, 002 Mascot Studio, 003 Agentic Repo Kit, 004 Memory Archive, 005 Graybox Factory, 006 under construction.
+
+### Before pushing
+
+- `node ci/check-shelf.mjs --online` (also in `shelf.yml`) fails if a project is missing in a language, a link is wrong or does not open, or a name has a hyphen.
+- Look at every screen at 390, 768, 1280, 1440 and 1920, in the three languages, and at a short one (390x664, 844x390): the text must not touch the toy, the index or the helix. Look also with reduced motion, without WebGL and without JavaScript.
+
+## Sharing pictures
+
+`CHANNEL=chrome node ci/make-pictures.mjs` draws `site/og/{en,es,ca}.png` and the still cover from the page's own scene; it needs `playwright`, which is not in the repo. With `--linkedin <folder>` it also makes the 1200x627 PNGs. After changing them, raise the `?v=` of `og:image` and `twitter:image` in the three pages: LinkedIn keeps the old picture while the address is the same.
