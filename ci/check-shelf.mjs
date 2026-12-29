@@ -7,8 +7,13 @@ import { fileURLToPath } from "node:url";
 const site = join(fileURLToPath(new URL("..", import.meta.url)), "site");
 const BASE = "https://rwxce.github.io/rwxce/";
 const PAGES = { en: "", es: "es/", ca: "ca/" };
-// Projects whose page is not https://rwxce.github.io/<id>/. `code: false` means that there is no public code.
-const OTHER = { zliding: { page: ["https://zliding.com"], code: false } };
+// Projects whose page is not https://rwxce.github.io/<id>/<language>/. `code: false` means that there is no public code.
+// Two have English only at the address without a language.
+const OTHER = {
+  zliding: { page: (lang) => `https://zliding.com/${lang}`, code: false },
+  "mascot-studio": { page: (lang) => `https://rwxce.github.io/mascot-studio/${PAGES[lang]}` },
+  "agentic-repo-kit": { page: (lang) => `https://rwxce.github.io/agentic-repo-kit/${PAGES[lang]}` },
+};
 const SOON = "under-construction";
 
 const problems = [];
@@ -32,8 +37,8 @@ for (const [lang, dir] of Object.entries(PAGES)) {
       if (hrefs.length) fail(at, "a project under construction has links");
     } else {
       if (name.includes("-")) fail(at, `the name "${name}" has a hyphen`);
-      const page = OTHER[id]?.page ?? [`https://rwxce.github.io/${id}/`, `https://rwxce.github.io/${id}/${dir}`];
-      if (!page.includes(hrefs[0])) fail(at, `wrong link to the project: ${hrefs[0]}`);
+      const page = OTHER[id]?.page(lang) ?? `https://rwxce.github.io/${id}/${lang}/`;
+      if (hrefs[0] !== page) fail(at, `wrong link to the project: ${hrefs[0]}, expected ${page}`);
       const code = OTHER[id]?.code === false ? undefined : `https://github.com/rwxce/${id}`;
       if (hrefs[1] !== code || hrefs.length > 2) fail(at, `wrong link to the code: ${hrefs[1]}`);
     }
