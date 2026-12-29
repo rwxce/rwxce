@@ -9,6 +9,7 @@ One full screen per project along a helix that never stops: the cover, then each
 - `site/assets/shelf.js`: navigation (`go(k)` is the only way to change screen: wheel, touch, keys, index, `#id` and focus all use it), layout (`measure`) and the frame loop, which stops while the tab is hidden.
 - `site/assets/scene.js`: colours of each screen (`PAL`), the letters and the helix, in WebGL (`makeGL`) and in plain canvas when there is no WebGL (`makeFlat`).
 - `site/assets/toys/`: one module per toy, with `html(t)` and `mount(card, env)`. Their texts are in each page, in `#toy-texts`, never in the module.
+- `site/language-entry.js`: sends a visitor of the address without a language to the first language of their browser that the shelf has, and remembers the one chosen in the bar. `/es/` and `/ca/` are never redirected. Links to GitHub open in a new tab.
 - `site/favicon.svg` is the logo, in the browser tab and in the bar. Do not redraw it.
 
 ### Adding a project
