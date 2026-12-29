@@ -65,6 +65,10 @@ for (const [lang, dir] of Object.entries(PAGES)) {
   if (html.match(/name="twitter:image" content="([^"]*)"/)?.[1] !== picture) fail(where, "twitter:image is not og:image");
   if (!html.includes(`<link rel="canonical" href="${BASE}${dir}">`)) fail(where, "wrong canonical address");
   if (!html.includes('href="https://github.com/rwxce"')) fail(where, "no link to GitHub");
+  for (const [a] of html.matchAll(/<a\s[^>]*href="https:\/\/github\.com\/[^>]*>/g)) if (attr(a, "target") !== "_blank" || attr(a, "rel") !== "noopener") fail(where, `${attr(a, "href")} does not open in a new tab`);
+  if (!html.split('rel="stylesheet"')[0].includes(`<script src="${dir && "../"}language-entry.js"></script>`)) fail(where, "language-entry.js is missing before the styles");
+  const others = [...html.matchAll(/<a\s[^>]*\sdata-lang="[^>]*>/g)].map(([a]) => attr(a, "data-lang")).sort().join();
+  if (others !== Object.keys(PAGES).filter((l) => l !== lang).sort().join()) fail(where, `wrong links to the other languages: ${others}`);
 }
 
 const ids = (lang) => shelf[lang].map((p) => p.id);
