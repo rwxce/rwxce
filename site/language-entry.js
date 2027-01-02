@@ -17,10 +17,11 @@
     saved = localStorage.getItem(KEY)
   } catch {}
 
-  // Only a click on the switcher is a choice; being redirected is not. `auxclick`: middle button.
+  // Only a click on the switcher is a choice; being redirected is not. `auxclick` is the middle button
+  // (a new tab), but browsers send it for the right one too, which only opens the menu to copy the address.
   const remember = (event) => {
     const link = event.target.closest?.("a[data-lang]")
-    if (!link) return
+    if (!link || event.button > 1) return
     try {
       localStorage.setItem(KEY, base(link.dataset.lang))
     } catch {}

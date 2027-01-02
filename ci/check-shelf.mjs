@@ -8,11 +8,11 @@ const site = join(fileURLToPath(new URL("..", import.meta.url)), "site");
 const BASE = "https://rwxce.github.io/rwxce/";
 const PAGES = { en: "", es: "es/", ca: "ca/" };
 // Projects whose page is not https://rwxce.github.io/<id>/<language>/. `code: false` means that there is no public code.
-// Two have English only at the address without a language.
+// Two have English only at the address without a language, which follows the browser: `?lang=en` keeps it in English.
 const OTHER = {
   zliding: { page: (lang) => `https://zliding.com/${lang}`, code: false },
-  "mascot-studio": { page: (lang) => `https://rwxce.github.io/mascot-studio/${PAGES[lang]}` },
-  "agentic-repo-kit": { page: (lang) => `https://rwxce.github.io/agentic-repo-kit/${PAGES[lang]}` },
+  "mascot-studio": { page: (lang) => `https://rwxce.github.io/mascot-studio/${PAGES[lang] || "?lang=en"}` },
+  "agentic-repo-kit": { page: (lang) => `https://rwxce.github.io/agentic-repo-kit/${PAGES[lang] || "?lang=en"}` },
 };
 const SOON = "under-construction";
 
