@@ -23,6 +23,7 @@ One full screen per project along a helix that never stops: the cover, then each
 
 ### Before pushing
 
+- `node --test ci/language-entry.test.mjs` (also in `shelf.yml`) runs `site/language-entry.js` on a fake page: the right button once saved a language that nobody chose.
 - `node ci/check-shelf.mjs --online` (also in `shelf.yml`) fails if a project is missing in a language, a link is wrong or does not open, or a name has a hyphen.
 - Look at every screen at 390, 768, 1280, 1440 and 1920, in the three languages, and at a short one (390x664, 844x390): the text must not touch the toy, the index or the helix. Look also with reduced motion, without WebGL and without JavaScript.
 

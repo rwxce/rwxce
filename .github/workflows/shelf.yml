@@ -24,5 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: The language of the visitor is saved only when the visitor chooses it
+        run: node --test ci/language-entry.test.mjs
       - name: Every project, in every language, with its links and its name in words
         run: node ci/check-shelf.mjs --online
